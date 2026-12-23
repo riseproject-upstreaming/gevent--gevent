@@ -106,31 +106,7 @@ jobs:
         # # Probably due to local network access issues imposed by Apple; no known
         # workaround except possibly running everything as root with sudo. Also impacts macos-26.
         # https://github.com/actions/runner-images/issues/10924
-        os: [macos-14, ubuntu-latest]
-        exclude:
-          # The bulk of the testing is on Linux and Windows (appveyor).
-          # Experience shows that it's sufficient to only test the latest
-          # version on macOS. However, that does mean you need to
-          # manually upload macOS wheels for those versions.
-          #
-          # XXX: Automate this part with another job.
-          #
-          # - os: macos-14
-          #   python-version: 3.8
-          # - os: macos-14
-          #   python-version: 3.9
-          # - os: macos-14
-          #   python-version: 3.10
-          - os: macos-14
-            python-version: "3.14t"
-          - os: macos-14
-            python-version: "pypy-3.11-v7.3.21"
-            # On Arm, the only version of 3.11 available is too
-            # ancient to run the tests we need.
-          - os: macos-14 # Likewise.
-            python-version: "3.11.15"
-          - os: macos-14 # Same again
-            python-version: "3.10.20"
+        os: [ubuntu-latest]
 
     steps:
       - name: checkout
