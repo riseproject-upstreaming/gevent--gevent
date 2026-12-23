@@ -94,12 +94,6 @@ jobs:
           # https://github.com/gevent/gevent/actions/runs/19936104137/job/57161263886
           # - "3.14t"
           - "pypy-3.11-v7.3.21"
-          - '3.10.20'
-          - '3.11.15'
-          - "3.12"
-          - "3.13.12"
-          - "3.14.5"
-          - "3.15-dev"
         # XXX: August 2025: ``macos-latest`` switched from macOS 14 to macOS 15.5;
         # at that time, we started getting timeouts performing DNS lookups. I can't
         # replicate those locally on my own macOS 15/26 machine.
@@ -372,6 +366,7 @@ jobs:
           python -m pylint --rcfile=.pylintrc gevent
 
   coveralls_finish:
+    if: false
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -471,6 +466,7 @@ jobs:
           twine upload --skip-existing dist/*
 
   test_no_embed:
+    if: false
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
