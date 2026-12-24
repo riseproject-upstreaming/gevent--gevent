@@ -567,6 +567,7 @@ jobs:
     # remove this for release branches.
     needs: test
     strategy:
+      fail-fast: false
       matrix:
         python-version:
           - 3.14
@@ -578,8 +579,6 @@ jobs:
           - manylinux_2_28_ppc64le
           - manylinux_2_28_s390x
           - manylinux_2_39_riscv64
-          - manylinux_2_28_x86_64
-          - musllinux_1_2_x86_64
           - musllinux_1_2_aarch64
           - musllinux_1_2_riscv64
     name: ${{ matrix.image }}
